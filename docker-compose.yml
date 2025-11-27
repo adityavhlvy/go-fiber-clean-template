@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: go_fiber_postgres
+    ports:
+      - "${DB_PORT}:5432"
+    environment:
+      POSTGRES_USER: "${DB_USER}"
+      POSTGRES_PASSWORD: "${DB_PASS}"
+      POSTGRES_DB: "${DB_NAME}"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - go_fiber_net
+
+networks:
+  go_fiber_net:
+    driver: bridge
+
+volumes:
+  postgres_data:
